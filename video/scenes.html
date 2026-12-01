@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>COIN CATCH — video scenes (frame-exact)</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #11141b; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  section { position: absolute; inset: 0; width: 1080px; height: 1920px; display: none; overflow: hidden; }
+  section.on { display: block; }
+  .magenta { background: #c41c83; color: #fff; }
+  .dark { background: #11141b; color: #e0e5ef; }
+  .night { background: #0b1026; color: #e0e5ef; }
+
+  /* HOOK */
+  #hook .kicker { position: absolute; top: 520px; left: 80px; right: 80px; font-size: 44px; font-weight: 700; letter-spacing: 6px; color: #ffb3dd; }
+  #hook h1 { position: absolute; left: 80px; right: 80px; margin: 0; font-weight: 900; line-height: 0.98; letter-spacing: -2px; white-space: nowrap; }
+  #hook .l1 { top: 600px; font-size: 160px; }
+  #hook .l2 { top: 780px; font-size: 160px; }
+  #hook .l3 { top: 990px; font-size: 128px; }
+  #hook .pill { position: absolute; top: 1200px; left: 80px; background: #191419; color: #fff; font-size: 46px; font-weight: 800; padding: 26px 40px; border-radius: 999px; }
+  #hook .sub { position: absolute; top: 1370px; left: 80px; right: 80px; font-size: 44px; line-height: 1.35; color: #ffd9ef; font-weight: 600; }
+  #hook .coin { position: absolute; border-radius: 50%; background: #ffd34d; color: #7a4d00; font-weight: 900; text-align: center; }
+
+  /* PROMPT */
+  #prompt .bar { position: absolute; top: 0; left: 0; right: 0; height: 150px; background: #171b24; border-bottom: 2px solid #232936; display: flex; align-items: center; padding: 0 60px; gap: 28px; }
+  #prompt .avatar { width: 84px; height: 84px; border-radius: 50%; background: #c41c83; color: #fff; font-size: 44px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  #prompt .who { font-size: 44px; font-weight: 800; color: #fff; }
+  #prompt .who small { display: block; font-size: 32px; color: #8b93b8; font-weight: 600; }
+  #prompt .bubble { position: absolute; top: 230px; left: 60px; right: 60px; background: #171b24; border: 2px solid #232936; border-radius: 36px; padding: 52px 56px; }
+  #prompt .bubble .label { font-size: 34px; letter-spacing: 4px; color: #8b93b8; font-weight: 700; margin-bottom: 28px; }
+  #prompt .bubble .text { font-size: 52px; line-height: 1.45; font-weight: 600; color: #fff; min-height: 560px; white-space: pre-wrap; }
+  #prompt .caret { display: inline-block; width: 8px; height: 58px; background: #ff88c4; vertical-align: -8px; }
+  #prompt .sent { position: absolute; top: 1090px; right: 80px; font-size: 40px; font-weight: 800; color: #5eeaa0; }
+  #prompt .foot { position: absolute; bottom: 120px; left: 60px; right: 60px; text-align: center; font-size: 42px; color: #8b93b8; font-weight: 600; }
+
+  /* WORK */
+  #work .term { position: absolute; top: 180px; left: 60px; right: 60px; bottom: 420px; background: #000; border: 2px solid #232936; border-radius: 28px; padding: 48px 52px; font-family: ui-monospace, "DejaVu Sans Mono", monospace; }
+  #work .term .line { font-size: 40px; line-height: 1.5; color: #c9cede; white-space: pre-wrap; }
+  #work .term .line.cmd { color: #fff; font-weight: 700; }
+  #work .term .line.ok { color: #5eeaa0; }
+  #work .term .line.hot { color: #ff88c4; font-weight: 700; }
+  #work .term .cursor { display: inline-block; width: 22px; height: 44px; background: #ff88c4; vertical-align: -6px; }
+  #work .barwrap { position: absolute; left: 60px; right: 60px; bottom: 300px; }
+  #work .barlabel { font-size: 36px; font-weight: 800; letter-spacing: 3px; color: #8b93b8; margin-bottom: 18px; }
+  #work .bar { height: 34px; background: #232936; border-radius: 999px; overflow: hidden; }
+  #work .bar .fill { height: 100%; background: #c41c83; border-radius: 999px; }
+  #work .pct { position: absolute; right: 60px; bottom: 210px; font-size: 44px; font-weight: 900; color: #fff; }
+
+  /* PAYOFF */
+  #payoff .kicker { position: absolute; top: 480px; left: 0; right: 0; text-align: center; font-size: 44px; letter-spacing: 6px; color: #8b93b8; font-weight: 800; }
+  #payoff .score { position: absolute; top: 560px; left: 0; right: 0; text-align: center; font-size: 300px; font-weight: 900; color: #ffd34d; letter-spacing: -6px; }
+  #payoff .stats { position: absolute; top: 950px; left: 0; right: 0; text-align: center; font-size: 48px; color: #c9cede; font-weight: 700; }
+  #payoff .line1 { position: absolute; top: 1120px; left: 0; right: 0; text-align: center; font-size: 64px; font-weight: 900; color: #fff; }
+  #payoff .line2 { position: absolute; top: 1210px; left: 0; right: 0; text-align: center; font-size: 64px; font-weight: 900; color: #ff8fc7; }
+  #payoff .cta { position: absolute; top: 1420px; left: 140px; right: 140px; background: #c41c83; border-radius: 999px; text-align: center; font-size: 50px; font-weight: 900; color: #fff; padding: 34px 0; }
+</style>
+</head>
+<body>
+
+<section id="hook" class="magenta">
+  <div class="kicker" data-anim="fade" data-t0="0.15">MY AI AGENT · ONE PROMPT</div>
+  <h1 class="l1" data-anim="slam" data-t0="0.25">ONE</h1>
+  <h1 class="l2" data-anim="slam" data-t0="0.55">PROMPT<span style="color:#ffd34d">.</span></h1>
+  <h1 class="l3" data-anim="slam" data-t0="0.85">ONE GAME.</h1>
+  <div class="pill" data-anim="fade" data-t0="1.25">$100 bounty · @makefunai</div>
+  <div class="sub" data-anim="fade" data-t0="1.55">Watch it build a tiny browser<br>game — live, in one clip.</div>
+  <div class="coin" style="width:120px;height:120px;line-height:120px;font-size:64px;top:220px;right:90px">$</div>
+  <div class="coin" style="width:84px;height:84px;line-height:84px;font-size:44px;top:1500px;right:200px">$</div>
+  <div class="coin" style="width:64px;height:64px;line-height:64px;font-size:34px;top:1620px;left:120px">$</div>
+</section>
+
+<section id="prompt" class="dark">
+  <div class="bar">
+    <div class="avatar">J</div>
+    <div class="who">you → agent<small>one prompt, no meetings</small></div>
+  </div>
+  <div class="bubble">
+    <div class="label">THE PROMPT</div>
+    <div class="text"><span id="promptText"></span><span class="caret" id="promptCaret"></span></div>
+  </div>
+  <div class="sent" id="promptSent">✓ sent — 1 prompt, that's all</div>
+  <div class="foot">No spec doc. No tickets. Just this.</div>
+</section>
+
+<section id="work" class="night">
+  <div class="term" id="workTerm"></div>
+  <div class="barwrap">
+    <div class="barlabel">BUILDING COIN CATCH</div>
+    <div class="bar"><div class="fill" id="workFill"></div></div>
+  </div>
+  <div class="pct" id="workPct">0%</div>
+</section>
+
+<section id="payoff" class="night">
+  <div class="kicker" data-anim="fade" data-t0="0.1">FINAL SCORE — DEMO ROUND</div>
+  <div class="score" id="payoffScore">$0.00</div>
+  <div class="stats" id="payoffStats"></div>
+  <div class="line1">60 seconds. One prompt.</div>
+  <div class="line2">One game.</div>
+  <div class="cta">Your turn — build on make.fun</div>
+</section>
+
+<script src="../game/game.js"></script>
+<script>
+(function () {
+  'use strict';
+  var PROMPT = 'Build me a tiny browser game: a little robot catches falling USDC coins and dodges the bugs. 60 seconds, three lives, score in dollars. Make it juicy.';
+  var WORK_LINES = [
+    { t: 0.0, cls: 'cmd', text: '$ agent build game --prompt "coin-catch"' },
+    { t: 0.6, cls: '', text: '✓ prompt read — 1 prompt, 0 meetings' },
+    { t: 1.4, cls: '', text: 'writing game.js ......... 312 lines' },
+    { t: 2.2, cls: '', text: 'writing game.html ....... done' },
+    { t: 3.0, cls: '', text: 'testing in browser ...... 0 errors' },
+    { t: 3.8, cls: 'ok', text: '✓ game ready — 60 seconds, 3 lives' },
+    { t: 4.4, cls: 'hot', text: '▶ playing it now ↓' },
+  ];
+  var sections = {
+    hook: document.getElementById('hook'),
+    prompt: document.getElementById('prompt'),
+    work: document.getElementById('work'),
+    payoff: document.getElementById('payoff'),
+  };
+  var payoffDone = false;
+
+  function show(name) {
+    Object.keys(sections).forEach(function (k) { sections[k].classList.toggle('on', k === name); });
+  }
+
+  function renderHook(t) {
+    show('hook');
+    var els = sections.hook.querySelectorAll('[data-anim]');
+    els.forEach(function (el) {
+      var t0 = parseFloat(el.getAttribute('data-t0'));
+      var anim = el.getAttribute('data-anim');
+      if (anim === 'slam') {
+        var p = Math.min(1, Math.max(0, (t - t0) / 0.28));
+        var ease = 1 - Math.pow(1 - p, 3);
+        el.style.opacity = p.toFixed(3);
+        el.style.transform = 'scale(' + (1.35 - 0.35 * ease).toFixed(3) + ')';
+        el.style.transformOrigin = 'left center';
+      } else {
+        var q = Math.min(1, Math.max(0, (t - t0) / 0.4));
+        el.style.opacity = q.toFixed(3);
+        el.style.transform = 'translateY(' + ((1 - q) * 24).toFixed(1) + 'px)';
+      }
+    });
+  }
+
+  function renderPrompt(t) {
+    show('prompt');
+    var chars = Math.floor(Math.max(0, t - 0.3) * 30);
+    var done = chars >= PROMPT.length;
+    document.getElementById('promptText').textContent = PROMPT.slice(0, Math.min(chars, PROMPT.length));
+    document.getElementById('promptCaret').style.opacity = done ? '0' : (Math.floor(t * 2.4) % 2 ? '1' : '0.15');
+    document.getElementById('promptSent').style.opacity = done && t > 5.0 ? '1' : '0';
+  }
+
+  function renderWork(t) {
+    show('work');
+    var html = '';
+    WORK_LINES.forEach(function (ln) {
+      if (t >= ln.t) html += '<div class="line ' + ln.cls + '">' + ln.text.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>';
+    });
+    var blink = Math.floor(t * 2.4) % 2 ? '1' : '0.15';
+    html += '<div class="line"><span class="cursor" style="opacity:' + blink + '"></span></div>';
+    document.getElementById('workTerm').innerHTML = html;
+    var pct = Math.min(100, Math.round((t / 5.0) * 100));
+    document.getElementById('workFill').style.width = pct + '%';
+    document.getElementById('workPct').textContent = pct + '%';
+  }
+
+  function renderPayoff(t) {
+    show('payoff');
+    if (!payoffDone) {
+      // Single source of truth: the payoff score IS the demo round's real
+      // final score, simulated from the same game code as the footage.
+      var r = CoinCatch.simulate({ demo: true, seed: 17, duration: 12 });
+      document.getElementById('payoffScore').textContent = '$' + r.dollars;
+      document.getElementById('payoffStats').textContent =
+        r.caught + ' coins · ' + r.bugsHit + ' bugs hit · ' + r.lives + ' lives left';
+      payoffDone = true;
+    }
+    var els = sections.payoff.querySelectorAll('[data-anim]');
+    els.forEach(function (el) {
+      var t0 = parseFloat(el.getAttribute('data-t0'));
+      var q = Math.min(1, Math.max(0, (t - t0) / 0.4));
+      el.style.opacity = q.toFixed(3);
+    });
+    var pop = Math.min(1, Math.max(0, (t - 0.15) / 0.3));
+    var ease = 1 - Math.pow(1 - pop, 3);
+    document.getElementById('payoffScore').style.transform = 'scale(' + (1.25 - 0.25 * ease).toFixed(3) + ')';
+    document.getElementById('payoffScore').style.opacity = pop.toFixed(3);
+  }
+
+  window.renderScene = function (name, t) {
+    if (name === 'hook') renderHook(t);
+    else if (name === 'prompt') renderPrompt(t);
+    else if (name === 'work') renderWork(t);
+    else if (name === 'payoff') renderPayoff(t);
+  };
+})();
+</script>
+</body>
+</html>
